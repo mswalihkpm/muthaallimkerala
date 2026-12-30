@@ -1,0 +1,135 @@
+@import "tailwindcss";
+
+@theme inline {
+  --font-sans: var(--font-inter), ui-sans-serif, system-ui, -apple-system, sans-serif;
+  --font-display: var(--font-jakarta), var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+  --color-navy-950: #071424;
+  --color-navy-900: #0b1d33;
+  --color-navy-800: #132b49;
+  --color-navy-700: #1e3e66;
+  --color-canvas: #f6f8fb;
+  --color-brass-500: #b59449;
+  --color-brass-400: #c9ab63;
+  --color-verified-600: #059669;
+  --color-verified-700: #047857;
+}
+
+@layer base {
+  html {
+    background-color: #f6f8fb;
+    color: #0b1d33;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  body {
+    min-height: 100dvh;
+    background-color: #f6f8fb;
+    background-image:
+      radial-gradient(circle at 50% 0%, rgba(11, 29, 51, 0.045) 0%, transparent 56%),
+      radial-gradient(rgba(11, 29, 51, 0.045) 1px, transparent 1px);
+    background-size: 100% 100%, 24px 24px;
+    background-position: top center, 0 0;
+  }
+}
+
+@keyframes mk-scan-sweep {
+  0% {
+    transform: translateY(0%);
+    opacity: 0;
+  }
+  12% {
+    opacity: 1;
+  }
+  88% {
+    opacity: 1;
+  }
+  100% {
+    transform: translateY(236px);
+    opacity: 0;
+  }
+}
+
+@keyframes mk-fade-up {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes mk-shimmer {
+  0% {
+    background-position: -200% 0;
+  }
+  100% {
+    background-position: 200% 0;
+  }
+}
+
+.mk-scan-line {
+  animation: mk-scan-sweep 2.2s ease-in-out infinite;
+}
+
+.mk-fade-up {
+  animation: mk-fade-up 0.32s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.mk-skeleton {
+  background: linear-gradient(
+    90deg,
+    rgba(226, 232, 240, 0.65) 25%,
+    rgba(241, 245, 249, 0.95) 50%,
+    rgba(226, 232, 240, 0.65) 75%
+  );
+  background-size: 200% 100%;
+  animation: mk-shimmer 1.4s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .mk-scan-line,
+  .mk-fade-up,
+  .mk-skeleton {
+    animation: none;
+  }
+}
+
+/* Ensure html5-qrcode video element fills the container cleanly on iOS/Android */
+#mk-qr-reader {
+  position: relative !important;
+  width: 100% !important;
+  height: 100% !important;
+  border: none !important;
+  padding: 0 !important;
+  background-color: #071424;
+  overflow: hidden;
+}
+
+#mk-qr-reader video {
+  width: 100% !important;
+  height: 100% !important;
+  object-fit: cover !important;
+  display: block !important;
+}
+
+#mk-qr-reader canvas,
+#mk-qr-reader img,
+#mk-qr-reader__dashboard,
+#mk-qr-reader__scan_region img {
+  display: none !important;
+}
+
+#mk-qr-reader__scan_region {
+  width: 100% !important;
+  height: 100% !important;
+  min-height: 100% !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+}
+
+#qr-shaded-region {
+  border-color: rgba(7, 20, 36, 0.52) !important;
+}
